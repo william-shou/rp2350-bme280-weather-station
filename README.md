@@ -128,8 +128,6 @@ A solderless breadboard allows for circuit modifications and makes individual mo
 - If the sensor is missing or an I2C communication error occurs within the loop, the sensor object is reset so the program can attempt recovery.
 - A 0.1-second delay is added after each loop. The actual refresh interval also depends on the sensor conversion and display update time.
 
-[Software flowchart](docs/diagrams/README.md#software-flowchart)
-
 ## Installation and Setup
 
 1. Assemble the circuit according to the pin mapping table.
