@@ -6,7 +6,7 @@ This project involves designing an environmental sensing station that comprises 
 
 ## Completed Project Preview
 
-The finished prototype displays the current environmental readings on a 128 × 64 OLED screen.
+Current environmental readings
 
 <img src="docs/images/final-build/weather-station.jpg" width="700" alt="Completed Pico 2 weather station with OLED display and wired BME280 sensor">
 
