@@ -96,11 +96,11 @@ The program checks for the BME280 at address `0x76` using `i2c.scan()`. If the s
 
 ### Power Supply and Pull-Up Resistors
 
-The Pico 2 is USB powered and uses 3.3 V GPIO logic. Connect the modules to a compatible regulated supply and common ground. I2C requires pull-up resistors on SDA and SCL; many breakout modules provide these onboard. Check the specific modules and their effective pull-up resistance rather than adding arbitrary resistors. Do not pull the Pico GPIO lines up to 5 V.
+The Pico 2 is USB powered and uses 3.3 V GPIO logic. Connect the modules to a compatible regulated supply and common ground. I2C requires pull-up resistors on SDA and SCL.
 
 ### Breadboard Design
 
-A solderless breadboard allows for circuit modifications and makes individual modules easier to test before integration. The sensor can be positioned away from the microcontroller and its heat sources to reduce measurement bias.
+A solderless breadboard allows for circuit modifications and makes individual modules easier to test before integration, and the sensor can be positioned away from the microcontroller and its heat sources to reduce bias in any measurements.
 
 ### Assembly and OLED Testing
 
@@ -123,10 +123,10 @@ A solderless breadboard allows for circuit modifications and makes individual mo
 - `main.py` initializes I2C0 on GP0 and GP1 and creates the 128 × 64 OLED object.
 - The main loop scans the bus for the BME280 at address `0x76`.
 - If detected, the BME280 driver reads the sensor's calibration data and applies compensation to obtain temperature, pressure, and humidity values.
-- Temperature is converted to Fahrenheit using °F = °C × 1.8 + 32. Humidity is reported as a percentage and pressure in hPa.
+- Temperature is converted to Fahrenheit using °F = °C × 1.8 + 32, with humidity reported as a percentage, and pressure in hPa.
 - The OLED framebuffer is cleared, updated with the formatted readings, and sent to the screen.
 - If the sensor is missing or an I2C communication error occurs within the loop, the sensor object is reset so the program can attempt recovery.
-- A 0.1-second delay is added after each loop; the actual refresh interval also depends on the sensor conversion and display update time.
+- A 0.1-second delay is added after each loop. The actual refresh interval also depends on the sensor conversion and display update time.
 
 [Software flowchart](docs/diagrams/README.md#software-flowchart)
 
@@ -137,7 +137,7 @@ A solderless breadboard allows for circuit modifications and makes individual mo
 3. Install [MicroPython firmware for the Pico 2](https://micropython.org/download/RPI_PICO2/).
 4. Connect the Pico 2 using a Micro-USB data cable.
 5. Open the repository folder in Visual Studio Code and connect through MicroPico.
-6. Ensure the [MicroPython SSD1306 driver](https://github.com/micropython/micropython-lib/tree/master/micropython/drivers/display/ssd1306) is installed on the Pico 2 as `ssd1306.py` (or otherwise importable). It is required by the program and is not currently included in this repository.
+6. Ensure the [MicroPython SSD1306 driver](https://github.com/micropython/micropython-lib/tree/master/micropython/drivers/display/ssd1306) is installed on the Pico 2 as `ssd1306.py` 
 7. Upload `bme280.py` and `main.py` to the Pico 2.
 8. Run `main.py`. Check the console for the sensor address and verify that the OLED displays the temperature, humidity, and pressure.
 
@@ -163,6 +163,7 @@ A solderless breadboard allows for circuit modifications and makes individual mo
 - Longer text and readings can be clipped on the 128-pixel-wide display.
 - The prototype uses USB power and exposed breadboard connections.
 - Sensor accuracy has not been validated against a calibrated reference instrument.
+- Lack of soldering equipment: Since we did not have access to soldering equipment, we used tape to temporarily secure the jumper wires to the BME280 sensor, allowing us to establish connections without soldering. However, this workaround was less reliable than a soldered connection.
 
 ### Future Improvements
 
@@ -177,10 +178,3 @@ A solderless breadboard allows for circuit modifications and makes individual mo
 
 - [William Shou](https://github.com/william-shou)
 - [Austin Sorrell](https://github.com/im-mp3)
-
-## References
-
-- [Raspberry Pi Pico 2 documentation and pinout](https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html)
-- [MicroPython firmware for Pico 2](https://micropython.org/download/RPI_PICO2/)
-- [MicroPython SSD1306 driver](https://github.com/micropython/micropython-lib/tree/master/micropython/drivers/display/ssd1306)
-- [BME280 driver and original attribution](bme280.py)
