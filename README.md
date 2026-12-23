@@ -69,7 +69,7 @@ The finished prototype displays the current environmental readings on a 128 × 6
 
 ## Circuit Diagram
 
-[Wiring diagram and circuit schematic](docs/diagrams/README.md)
+[Wiring diagram](docs/diagrams/README.md)
 
 ## Pin Mapping
 
