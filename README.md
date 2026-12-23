@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This project involves building an environmental monitoring station using the Raspberry Pi Pico 2, a BME280 environmental sensor, and an SSD1306 OLED display. Using MicroPython and the MicroPico extension in Visual Studio Code, we programmed the microcontroller to collect temperature, humidity, and atmospheric pressure measurements and display them in real time. The project provided hands-on experience with sensor integration, I2C communication, and the interaction between software and hardware.
+This project involves designing an environmental sensing station that comprises of a Raspberry Pi Pico 2, BME280 environmental sensor, and SSD1306 OLED display. With MicroPython and MicroPico Visual Studio Code extension, we programmed the microcontroller to take accurate temperature, humidity, and atmospheric pressure readings and display them in real-time. The code is fully adjustable to change between Fahrenheit and Celcius, as well as the telemetry refresh rate. This project helped us learn about working with sensors, I2C communication, and the relationship between software and hardware. 
 
 ## Completed Project Preview
 
